@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans overflow-x-hidden;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-700 rounded-full hover:bg-gray-400 dark:hover:bg-gray-600 transition-colors;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  @apply bg-white/70 dark:bg-chatgpt-card/70 backdrop-blur-md border border-gray-200/50 dark:border-chatgpt-border/50;
+}
+
+/* Markdown Rendering Styling */
+.markdown-content p {
+  @apply mb-3 leading-relaxed text-gray-800 dark:text-gray-200;
+}
+.markdown-content p:last-child {
+  @apply mb-0;
+}
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  @apply font-heading font-semibold mt-4 mb-2 text-gray-900 dark:text-white tracking-tight;
+}
+.markdown-content h1 { @apply text-xl md:text-2xl border-b border-gray-200 dark:border-chatgpt-border pb-1; }
+.markdown-content h2 { @apply text-lg md:text-xl; }
+.markdown-content h3 { @apply text-base md:text-lg text-brand-600 dark:text-emerald-400; }
+
+.markdown-content ul {
+  @apply list-disc list-inside mb-3 space-y-1 pl-2 text-gray-800 dark:text-gray-200;
+}
+.markdown-content ol {
+  @apply list-decimal list-inside mb-3 space-y-1 pl-2 text-gray-800 dark:text-gray-200;
+}
+.markdown-content blockquote {
+  @apply border-l-4 border-brand-500 dark:border-emerald-500 pl-4 py-1 italic bg-brand-50/50 dark:bg-emerald-950/20 rounded-r my-3 text-gray-700 dark:text-gray-300;
+}
+.markdown-content code:not(pre code) {
+  @apply bg-gray-100 dark:bg-gray-800 text-brand-600 dark:text-emerald-400 font-code text-sm px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-700;
+}
+.markdown-content table {
+  @apply w-full text-left border-collapse my-4 text-sm overflow-x-auto block md:table;
+}
+.markdown-content th {
+  @apply bg-gray-100 dark:bg-gray-800 font-semibold p-2.5 border border-gray-200 dark:border-chatgpt-border text-gray-900 dark:text-gray-100;
+}
+.markdown-content td {
+  @apply p-2.5 border border-gray-200 dark:border-chatgpt-border text-gray-800 dark:text-gray-300;
+}
+
+/* Code Block Wrapper */
+.code-block-wrapper {
+  @apply relative my-4 rounded-lg overflow-hidden border border-gray-200 dark:border-chatgpt-border bg-gray-900 text-gray-100 font-code text-sm shadow-md;
+}
+.code-block-header {
+  @apply flex items-center justify-between px-4 py-1.5 bg-gray-800 text-gray-400 text-xs border-b border-gray-700 uppercase tracking-wider font-sans font-medium;
+}
+.code-block-body {
+  @apply p-4 overflow-x-auto text-sm leading-relaxed;
+}
+
+/* Typing cursor animation */
+.typing-cursor::after {
+  content: '▋';
+  display: inline-block;
+  vertical-align: baseline;
+  animation: blink 0.8s infinite;
+  @apply text-brand-500 dark:text-emerald-400 ml-1 font-bold;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
